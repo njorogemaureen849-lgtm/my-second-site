@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Mother's Day 💐</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: #fff8f8;
+      color: #3a2a2a;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 60px;
+      background: rgba(255, 248, 248, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(220, 100, 120, 0.15);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: #c0395a;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #3a2a2a;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: #c0395a; }
+
+    /* ── HERO ── */
+    #hero {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    #hero img.hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(255,220,230,0.55) 0%,
+        rgba(180,60,90,0.45) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      padding: 0 24px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.85);
+      color: #c0395a;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      padding: 6px 20px;
+      border-radius: 30px;
+      margin-bottom: 24px;
+    }
+
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      color: #fff;
+      line-height: 1.1;
+      text-shadow: 0 2px 20px rgba(100,20,40,0.4);
+    }
+
+    .hero-content h1 em {
+      font-style: italic;
+      color: #ffd6e0;
+    }
+
+    .hero-content p {
+      margin: 22px 0 36px;
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.92);
+      font-weight: 300;
+      letter-spacing: 0.5px;
+      line-height: 1.7;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 38px;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: #c0395a;
+      color: #fff;
+      box-shadow: 0 6px 24px rgba(192,57,90,0.4);
+    }
+
+    .btn-primary:hover {
+      background: #a02848;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(192,57,90,0.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.8);
+      margin-left: 14px;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.15);
+      transform: translateY(-3px);
+    }
+
+    /* ── FLOATING PETALS ── */
+    .petals {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      font-size: 1.4rem;
+      animation: fall linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes fall {
+      0%   { transform: translateY(-60px) rotate(0deg); opacity: 0.8; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ── QUOTE BANNER ── */
+    .quote-banner {
+      background: linear-gradient(135deg, #c0395a, #e8748a);
+      color: #fff;
+      text-align: center;
+      padding: 48px 40px;
+    }
+
+    .quote-banner blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      font-style: italic;
+      max-width: 800px;
+      margin: 0 auto 12px;
+      line-height: 1.6;
+    }
+
+    .quote-banner cite {
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 90px 60px; }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      text-align: center;
+      color: #3a2a2a;
+      margin-bottom: 10px;
+    }
+
+    .section-title span { color: #c0395a; }
+
+    .section-sub {
+      text-align: center;
+      color: #9a7a7a;
+      font-size: 1rem;
+      margin-bottom: 56px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── GALLERY ── */
+    #gallery { background: #fff8f8; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 16px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-item.tall { grid-row: span 2; }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+      min-height: 220px;
+    }
+
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(192,57,90,0.5) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .gallery-item:hover::after { opacity: 1; }
+
+    /* ── TRIBUTE ── */
+    #tribute { background: #fff0f3; }
+
+    .tribute-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .tribute-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(192,57,90,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .tribute-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 36px rgba(192,57,90,0.16);
+    }
+
+    .tribute-icon {
+      font-size: 2.8rem;
+      margin-bottom: 16px;
+    }
+
+    .tribute-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: #c0395a;
+      margin-bottom: 12px;
+    }
+
+    .tribute-card p {
+      color: #7a5a5a;
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    /* ── MOMENTS ── */
+    #moments { background: #fff8f8; }
+
+    .moments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .moment-card {
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      height: 380px;
+      box-shadow: 0 6px 28px rgba(0,0,0,0.1);
+    }
+
+    .moment-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .moment-card:hover img { transform: scale(1.05); }
+
+    .moment-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(60,10,20,0.75) 0%, transparent 55%);
+      z-index: 1;
+    }
+
+    .moment-info {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      right: 24px;
+      z-index: 2;
+      color: #fff;
+    }
+
+    .moment-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .moment-info p {
+      font-size: 0.88rem;
+      opacity: 0.85;
+      line-height: 1.5;
+    }
+
+    /* ── GIFTS ── */
+    #gifts {
+      background: linear-gradient(135deg, #fff0f3 0%, #ffe4ec 100%);
+    }
+
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .gift-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(192,57,90,0.1);
+      transition: transform 0.3s;
+    }
+
+    .gift-card:hover { transform: translateY(-5px); }
+
+    .gift-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .gift-info {
+      padding: 20px;
+    }
+
+    .gift-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: #3a2a2a;
+      margin-bottom: 6px;
+    }
+
+    .gift-info p {
+      color: #9a7a7a;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .gift-tag {
+      display: inline-block;
+      background: #fde8ee;
+      color: #c0395a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    /* ── MESSAGE ── */
+    #message {
+      background: linear-gradient(
+        rgba(192,57,90,0.82),
+        rgba(140,30,60,0.88)
+      ),
+      url('https://images.unsplash.com/photo-1490750967868-88df5691cc5e?w=1600&auto=format&fit=crop') center/cover fixed;
+      text-align: center;
+      color: #fff;
+    }
+
+    #message .section-title { color: #fff; }
+    #message .section-title span { color: #ffd6e0; }
+    #message .section-sub { color: rgba(255,255,255,0.75); }
+
+    .message-box {
+      max-width: 700px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 20px;
+      padding: 48px 40px;
+      backdrop-filter: blur(8px);
+    }
+
+    .message-box p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      line-height: 1.9;
+      color: rgba(255,255,255,0.95);
+      margin-bottom: 28px;
+    }
+
+    .heart-divider {
+      font-size: 1.6rem;
+      margin: 20px 0;
+      letter-spacing: 8px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #3a2a2a;
+      color: #c9a0a0;
+      text-align: center;
+      padding: 36px 60px;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+
+    footer span { color: #e8748a; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      section { padding: 60px 24px; }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-item.tall { grid-row: span 1; }
+
+      #message .message-box { padding: 32px 24px; }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">💐 Mother's Day</div>
+    <ul class="nav-links">
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#tribute">Tribute</a></li>
+      <li><a href="#moments">Moments</a></li>
+      <li><a href="#gifts">Gift Ideas</a></li>
+      <li><a href="#message">Message</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <img
+      class="hero-bg"
+      src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=1600&auto=format&fit=crop"
+      alt="Mother and child"
+    />
+
+    <!-- Floating petals -->
+    <div class="petals" id="petals"></div>
+
+    <div class="hero-content">
+      <span class="hero-tag">🌸 May 11, 2025</span>
+      <h1>Happy <em>Mother's</em><br>Day</h1>
+      <p>Celebrating the women who give us life, love, and endless strength.<br>
+         Thank you for everything you are and everything you do.</p>
+      <a href="#tribute" class="btn btn-primary">Celebrate Her</a>
+      <a href="#message" class="btn btn-outline">Send a Message</a>
+    </div>
+  </section>
+
+  <!-- QUOTE BANNER -->
+  <div class="quote-banner">
+    <blockquote>
+      "A mother's love is the fuel that enables a normal human being to do the impossible."
+    </blockquote>
+    <cite>— Marion C. Garretty</cite>
+  </div>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <h2 class="section-title">A <span>Beautiful</span> Bond</h2>
+    <p class="section-sub">Moments that capture the magic of motherhood</p>
+
+    <div class="gallery-grid">
+
+      <div class="gallery-item tall">
+        <img
+          src="https://images.unsplash.com/photo-1476703993599-0035a21b17a9?w=700&auto=format&fit=crop"
+          alt="Mother hugging child"
+        />
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="https://images.unsplash.com/photo-1531983412531-1f49a365ffed?w=700&auto=format&fit=crop"
+          alt="Mother and baby"
+        />
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=700&auto=format&fit=crop"
+          alt="Family love"
+        />
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="https://images.unsplash.com/photo-1491013516836-7db643ee125a?w=700&auto=format&fit=crop"
+          alt="Mother reading to child"
+        />
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=700&auto=format&fit=crop"
+          alt="Mother and daughter"
+        />
+      </div>
+
+      <div class="gallery-item tall">
+        <img
+          src="https://images.unsplash.com/photo-1490750967868-88df5691cc5e?w=700&auto=format&fit=crop"
+          alt="Flowers for mom"
+        />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TRIBUTE -->
+  <section id="tribute">
+    <h2 class="section-title">Why We <span>Love</span> Mom</h2>
+    <p class="section-sub">The countless ways she makes our world brighter</p>
+
+    <div class="tribute-grid">
+
+      <div class="tribute-card">
+        <div class="tribute-icon">💖</div>
+        <h3>Unconditional Love</h3>
+        <p>No matter what happens, a mother's love never wavers. It is the most powerful force in the universe — constant, warm, and endlessly forgiving.</p>
+      </div>
+
+      <div class="tribute-card">
+        <div class="tribute-icon">🌟</div>
+        <h3>Endless Strength</h3>
+        <p>She carries the weight of the world with a smile. Through every challenge and every storm, she stands tall and lifts everyone around her.</p>
+      </div>
+
+      <div class="tribute-card">
+        <div class="tribute-icon">🍽️</div>
+        <h3>Nourishing Care</h3>
+        <p>From home-cooked meals to late-night comfort, she feeds not just our bodies but our souls — always knowing exactly what we need.</p>
+      </div>
+
+      <div class="tribute-card">
+        <div class="tribute-icon">📚</div>
+        <h3>Wisdom & Guidance</h3>
+        <p>Her words of wisdom echo through every decision we make. She is our first teacher, our greatest mentor, and our lifelong guide.</p>
+      </div>
+
+      <div class="tribute-card">
+        <div class="tribute-icon">🤗</div>
+        <h3>Safe Harbour</h3>
+        <p>In her arms, the world feels safe. Her embrace is the one place where all worries fade and everything feels right again.</p>
+      </div>
+
+      <div class="tribute-card">
+        <div class="tribute-icon">🌸</div>
+        <h3>Sacrificial Heart</h3>
+        <p>She puts her family first, always. Her quiet sacrifices — often unseen — are the foundation on which our lives are built.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MOMENTS -->
+  <section id="moments">
+    <h2 class="section-title">Precious <span>Moments</span></h2>
+    <p class="section-sub">Every day with mom is a memory worth keeping</p>
+
+    <div class="moments-grid">
+
+      <div class="moment-card">
+        <img
+          src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=700&auto=format&fit=crop"
+          alt="Morning together"
+        />
+        <div class="moment-info">
+          <h3>Morning Rituals</h3>
+          <p>The quiet mornings, the warm cups of tea, the gentle conversations that set the tone for the day.</p>
+        </div>
+      </div>
+
+      <div class="moment-card">
+        <img
+          src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&auto=format&fit=crop"
+          alt="Cooking together"
+        />
+        <div class="moment-info">
+          <h3>Cooking Together</h3>
+          <p>Her recipes are more than food — they are love passed down through generations, one dish at a time.</p>
+        </div>
+      </div>
+
+      <div class="moment-card">
+        <img
+          src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=700&auto=format&fit=crop"
+          alt="Garden time"
+        />
+        <div class="moment-info">
+          <h3>Garden Afternoons</h3>
+          <p>Tending to flowers, watching things grow — just like she has always tended to us with patience and grace.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GIFT IDEAS -->
+  <section id="gifts">
+    <h2 class="section-title">Gift <span>Ideas</span> for Mom</h2>
+    <p class="section-sub">Show her how much she means with something special</p>
+
+    <div class="gifts-grid">
+
+      <div class="gift-card">
+        <img
+          src="https://images.unsplash.com/photo-1487530811015-780a5e7e5e5e?w=600&auto=format&fit=crop"
+          alt="Flowers"
+        />
+        <div class="gift-info">
+          <h3>Fresh Flowers</h3>
+          <p>A beautiful bouquet of her favourite blooms — roses, lilies, or wildflowers to brighten her day.</p>
+          <span class="gift-tag">🌹 Classic</span>
+        </div>
+      </div>
+
+      <div class="gift-card">
+        <img
+          src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600&auto=format&fit=crop"
+          alt="Spa day"
+        />
+        <div class="gift-info">
+          <h3>Spa Day</h3>
+          <p>Treat her to a day of relaxation, pampering, and well-deserved rest. She has earned every minute.</p>
+          <span class="gift-tag">💆 Relaxation</span>
+        </div>
+      </div>
+
+      <div class="gift-card">
+        <img
+          src="https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=600&auto=format&fit=crop"
+          alt="Jewellery"
+        />
+        <div class="gift-info">
+          <h3>Jewellery</h3>
+          <p>A timeless piece she can wear every day as a reminder of how deeply she is loved and cherished.</p>
+          <span class="gift-tag">💎 Timeless</span>
+        </div>
+      </div>
+
+      <div class="gift-card">
+        <img
+          src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&auto=format&fit=crop"
+          alt="Breakfast in bed"
+        />
+        <div class="gift-info">
+          <h3>Breakfast in Bed</h3>
+          <p>Start her morning with a lovingly prepared breakfast — the simplest gestures carry the most meaning.</p>
+          <span class="gift-tag">🍳 Heartfelt</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MESSAGE -->
+  <section id="message">
+    <h2 class="section-title">A <span>Message</span> From the Heart</h2>
+    <p class="section-sub">Words that can never fully express what she means to us</p>
+
+    <div class="message-box">
+      <div class="heart-divider">🌸 💖 🌸</div>
+      <p>
+        Dear Mom,<br><br>
+        There are no words grand enough to capture everything you are to us.
+        You are the first voice we heard, the first hand that held us,
+        and the constant light that has guided us through every season of life.
+      </p>
+      <p>
+        You have given us your time, your energy, your dreams, and your heart —
+        without ever asking for anything in return. Your love is the greatest gift
+        we have ever received, and we are forever grateful.
+      </p>
+      <p>
+        Today and every day, we celebrate you. Not just for what you do,
+        but for who you are. We love you more than words can say.
+      </p>
+      <div class="heart-divider">💐 ❤️ 💐</div>
+      <a href="#gallery" class="btn btn-primary">View Our Gallery</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Made with <span>❤️</span> to honour every mother in the world &nbsp;|&nbsp; Happy <span>Mother's Day</span> 🌸</p>
+  </footer>
+
+  <script>
+    // ── Floating petals animation ──
+    const petalEmojis = ['🌸', '🌺', '🌷', '💮', '🏵️'];
+    const container = document.getElementById('petals');
+
+    for (let i = 0; i < 22; i++) {
+      const petal = document.createElement('span');
+      petal.classList.add('petal');
+      petal.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.top = '-60px';
+      petal.style.fontSize = (1 + Math.random() * 1.2) + 'rem';
+      petal.style.animationDuration = (6 + Math.random() * 10) + 's';
+      petal.style.animationDelay = (Math.random() * 12) + 's';
+      container.appendChild(petal);
+    }
+
+    // ── Navbar scroll effect ──
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        nav.style.background = 'rgba(255,248,248,0.97)';
+        nav.style.boxShadow = '0 2px 20px rgba(192,57,90,0.12)';
+      } else {
+        nav.style.background = 'rgba(255,248,248,0.88)';
+        nav.style.boxShadow = 'none';
+      }
+    });
+
+    // ── Scroll reveal ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.tribute-card, .moment-card, .gift-card, .gallery-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
